@@ -48,6 +48,15 @@ export const ENDPOINTS = {
     APPLICANTS: (id) => `/jobs/${id}/applicants`,
     APPLICATION_STATUS: (id, applicationId) => `/jobs/${id}/applicants/${applicationId}`,
   },
+  POSTS: {
+    BASE: '/posts',
+    FEED: '/posts/feed',
+    BY_USER: (userId) => `/posts/user/${userId}`,
+    BY_ID: (id) => `/posts/${id}`,
+    LIKE: (id) => `/posts/${id}/like`,
+    COMMENTS: (id) => `/posts/${id}/comments`,
+    COMMENT: (id, commentId) => `/posts/${id}/comments/${commentId}`,
+  },
   MESSAGES: {
     CONVERSATIONS: '/messages/conversations',
     ARCHIVED: '/messages/conversations/archived',

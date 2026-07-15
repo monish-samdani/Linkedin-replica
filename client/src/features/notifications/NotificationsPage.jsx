@@ -30,6 +30,8 @@ function getMessage(notification) {
   if (notification.type === 'connection_accepted') return `${name} accepted your connection request`;
   if (notification.type === 'job_application') return `${name} applied to your job posting`;
   if (notification.type === 'application_status') return `${name} updated your job application status`;
+  if (notification.type === 'post_like') return `${name} liked your post`;
+  if (notification.type === 'post_comment') return `${name} commented on your post`;
   return name;
 }
 
@@ -70,8 +72,10 @@ export default function NotificationsPage() {
         // Navigation should still proceed even if marking fails.
       }
     }
-    // Job notifications deep-link to the job; everything else opens the sender's profile.
-    if (notification.jobId) navigate(`/jobs/${notification.jobId}`);
+    // Job notifications deep-link to the job; post notifications go to the feed;
+    // everything else opens the sender's profile.
+    if (notification.postId) navigate('/feed');
+    else if (notification.jobId) navigate(`/jobs/${notification.jobId}`);
     else if (notification.sender?._id) navigate(`/in/${notification.sender._id}`);
   };
 

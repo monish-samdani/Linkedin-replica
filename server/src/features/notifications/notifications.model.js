@@ -20,6 +20,8 @@ const notificationSchema = new mongoose.Schema(
         'connection_accepted',
         'job_application',
         'application_status',
+        'post_like',
+        'post_comment',
       ],
       required: true,
     },
@@ -30,6 +32,10 @@ const notificationSchema = new mongoose.Schema(
     jobId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Job',
+    },
+    postId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Post',
     },
     read: {
       type: Boolean,
