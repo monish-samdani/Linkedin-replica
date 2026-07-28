@@ -1,4 +1,6 @@
+import { Newspaper } from 'lucide-react';
 import PostCard from './PostCard';
+import EmptyState from '../../../components/shared/EmptyState';
 
 function PostCardSkeleton() {
   return (
@@ -32,8 +34,12 @@ export default function PostFeed({ posts, loading, loadingMore, hasMore, loadMor
 
   if (posts.length === 0) {
     return (
-      <div className="card p-8 text-center text-sm text-gray-500">
-        No posts yet. Be the first to share something.
+      <div className="card">
+        <EmptyState
+          icon={Newspaper}
+          title="No posts yet"
+          subtitle="Be the first to share something with your network"
+        />
       </div>
     );
   }

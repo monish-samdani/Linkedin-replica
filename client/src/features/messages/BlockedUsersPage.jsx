@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import MainLayout from '../../components/layout/MainLayout';
+import UserHandle from '../../components/shared/UserHandle';
 import * as messagesApi from '../../api/messages';
 
 function getInitials(name) {
@@ -81,6 +82,7 @@ export default function BlockedUsersPage() {
                   <Avatar user={u} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold text-gray-900">{u.name}</p>
+                    <UserHandle username={u.username} />
                     {u.headline && <p className="truncate text-xs text-gray-500">{u.headline}</p>}
                   </div>
                   <button

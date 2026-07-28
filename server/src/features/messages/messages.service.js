@@ -6,7 +6,7 @@ import AppError from '../../utils/AppError.js';
 import { getConnectionStatus } from '../connections/connections.service.js';
 import { emitToUser, isUserOnline } from '../../socket/socketHandler.js';
 
-const PARTICIPANT_FIELDS = 'name profilePhoto headline';
+const PARTICIPANT_FIELDS = 'name username profilePhoto headline';
 
 const pairKey = (a, b) => [String(a), String(b)].sort().join('_');
 

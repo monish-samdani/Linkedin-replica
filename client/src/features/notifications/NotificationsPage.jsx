@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Bell } from 'lucide-react';
 import toast from 'react-hot-toast';
 import MainLayout from '../../components/layout/MainLayout';
+import EmptyState from '../../components/shared/EmptyState';
 import * as notificationsApi from '../../api/notifications';
 
 function getInitials(name) {
@@ -101,7 +103,11 @@ export default function NotificationsPage() {
           {loading ? (
             <p className="px-4 py-6 text-sm text-gray-500">Loading notifications…</p>
           ) : notifications.length === 0 ? (
-            <p className="px-4 py-6 text-sm text-gray-500">You have no notifications yet.</p>
+            <EmptyState
+              icon={Bell}
+              title="You have no notifications yet"
+              subtitle="We'll let you know when something happens"
+            />
           ) : (
             <ul className="divide-y divide-gray-100">
               {notifications.map((n) => (

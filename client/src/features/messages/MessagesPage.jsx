@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { MessageSquare } from 'lucide-react';
 import MainLayout from '../../components/layout/MainLayout';
+import EmptyState from '../../components/shared/EmptyState';
 import { useMessages } from './hooks/useMessages';
 import ConversationList from './components/ConversationList';
 import ChatPanel from './components/ChatPanel';
@@ -71,8 +73,12 @@ export default function MessagesPage() {
                 lastSeenById={lastSeenById}
               />
             ) : (
-              <div className="flex h-full items-center justify-center text-sm text-gray-500">
-                Select a conversation to start messaging.
+              <div className="flex h-full items-center justify-center">
+                <EmptyState
+                  icon={MessageSquare}
+                  title="Select a conversation"
+                  subtitle="Choose a conversation from the list to start messaging"
+                />
               </div>
             )}
           </div>

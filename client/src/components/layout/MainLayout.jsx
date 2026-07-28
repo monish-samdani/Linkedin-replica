@@ -1,20 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Bell, Briefcase, Home, MessageCircle, Users } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../api/axiosInstance';
 import { ENDPOINTS } from '../../api/endpoints';
 import * as notificationsApi from '../../api/notifications';
 import * as messagesApi from '../../api/messages';
 import ConnectButton from '../../features/connections/components/ConnectButton';
+import UserHandle from '../shared/UserHandle';
 
 const UNREAD_POLL_MS = 30000;
 
 const navItems = [
-  { to: '/feed', icon: '🏠', label: 'Home', hideOnXs: false },
-  { to: '/mynetwork', icon: '👥', label: 'My Network', hideOnXs: false },
-  { to: '/jobs', icon: '💼', label: 'Jobs', hideOnXs: false },
-  { to: '/messages', icon: '💬', label: 'Messages', hideOnXs: true },
-  { to: '/notifications', icon: '🔔', label: 'Notifications', hideOnXs: false },
+  { to: '/feed', icon: Home, label: 'Home', hideOnXs: false },
+  { to: '/mynetwork', icon: Users, label: 'My Network', hideOnXs: false },
+  { to: '/jobs', icon: Briefcase, label: 'Jobs', hideOnXs: false },
+  { to: '/messages', icon: MessageCircle, label: 'Messages', hideOnXs: true },
+  { to: '/notifications', icon: Bell, label: 'Notifications', hideOnXs: false },
 ];
 
 function getInitials(name) {
@@ -30,8 +32,11 @@ function getInitials(name) {
 
 function LogoMark({ className = '' }) {
   return (
-    <div className={`flex h-9 w-9 items-center justify-center rounded bg-brand-500 text-sm font-bold text-white ${className}`}>
-      in
+    <div
+      className={`flex h-9 w-9 items-center justify-center rounded-full bg-brand-500 text-base font-bold tracking-tight text-white ${className}`}
+      aria-label="Unlinked"
+    >
+      U
     </div>
   );
 }
@@ -130,6 +135,7 @@ function SearchBar() {
                   )}
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-gray-900">{u.name}</p>
+                    <UserHandle username={u.username} />
                     {u.headline && <p className="truncate text-xs text-gray-500">{u.headline}</p>}
                   </div>
                 </button>
@@ -220,6 +226,7 @@ export default function MainLayout({ children }) {
               const isActive = location.pathname.startsWith(item.to);
               const badge =
                 item.to === '/notifications' ? unreadCount : item.to === '/messages' ? messagesUnread : 0;
+              const Icon = item.icon;
               return (
                 <Link
                   key={item.to}
@@ -228,8 +235,8 @@ export default function MainLayout({ children }) {
                     item.hideOnXs ? 'hidden sm:flex' : 'flex'
                   } ${isActive ? 'text-brand-500' : 'text-gray-600 hover:text-gray-900'}`}
                 >
-                  <span className="relative text-lg">
-                    {item.icon}
+                  <span className="relative flex h-[22px] w-[22px] items-center justify-center">
+                    <Icon size={22} strokeWidth={isActive ? 2.25 : 2} />
                     {badge > 0 && (
                       <span className="absolute -right-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold leading-none text-white">
                         {badge > 99 ? '99+' : badge}

@@ -1,4 +1,7 @@
 import { Link } from 'react-router-dom';
+import { Inbox } from 'lucide-react';
+import UserHandle from '../../../components/shared/UserHandle';
+import EmptyState from '../../../components/shared/EmptyState';
 
 function getInitials(name) {
   return name
@@ -22,7 +25,13 @@ function Avatar({ user }) {
 
 export default function ConnectionRequests({ requests, onAccept, onReject }) {
   if (!requests.length) {
-    return <p className="px-4 py-6 text-sm text-gray-500">No pending invitations.</p>;
+    return (
+      <EmptyState
+        icon={Inbox}
+        title="No pending invitations"
+        subtitle="Connection requests you receive will show up here"
+      />
+    );
   }
 
   return (
@@ -39,6 +48,7 @@ export default function ConnectionRequests({ requests, onAccept, onReject }) {
             >
               {req.sender?.name}
             </Link>
+            <UserHandle username={req.sender?.username} />
             {req.sender?.headline && (
               <p className="truncate text-xs text-gray-500">{req.sender.headline}</p>
             )}

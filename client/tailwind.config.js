@@ -5,7 +5,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
-        display: ['"DM Serif Display"', 'Georgia', 'serif'],
+        display: ['"DM Sans"', 'system-ui', 'sans-serif'],
       },
       colors: {
         brand: {

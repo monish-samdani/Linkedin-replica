@@ -43,6 +43,16 @@ const userSchema = new mongoose.Schema(
       lowercase: true,
       trim: true,
     },
+    username: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true,
+      minlength: 3,
+      maxlength: 30,
+      match: [/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/, 'Username can only contain lowercase letters, numbers, and hyphens'],
+    },
     password: {
       type: String,
       required: true,
@@ -79,6 +89,7 @@ const userSchema = new mongoose.Schema(
 );
 
 userSchema.index({ name: 'text', headline: 'text' });
+userSchema.index({ username: 1 }, { unique: true });
 
 userSchema.pre('save', async function hashPassword(next) {
   if (!this.isModified('password')) return next();

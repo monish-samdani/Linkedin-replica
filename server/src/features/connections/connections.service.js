@@ -3,7 +3,7 @@ import User from '../auth/auth.model.js';
 import AppError from '../../utils/AppError.js';
 import { createNotification } from '../notifications/notifications.service.js';
 
-const POPULATE_FIELDS = 'name profilePhoto headline';
+const POPULATE_FIELDS = 'name username profilePhoto headline';
 
 // Single source of truth for finding the connection between two users (either direction).
 const getConnectionBetween = (userA, userB) =>
@@ -161,6 +161,6 @@ export const getMutualConnections = async (userId1, userId2) => {
   if (mutualIds.length === 0) return [];
 
   return User.find({ _id: { $in: mutualIds } })
-    .select('name profilePhoto')
+    .select('name username profilePhoto')
     .lean();
 };

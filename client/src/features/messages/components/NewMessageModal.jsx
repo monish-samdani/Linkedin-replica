@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 import api from '../../../api/axiosInstance';
 import { ENDPOINTS } from '../../../api/endpoints';
 import * as messagesApi from '../../../api/messages';
+import UserHandle from '../../../components/shared/UserHandle';
 
 function getInitials(name) {
   return (
@@ -102,6 +103,7 @@ export default function NewMessageModal({ onClose, onCreated }) {
                       )}
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-semibold text-gray-900">{u.name}</p>
+                        <UserHandle username={u.username} />
                         {u.headline && <p className="truncate text-xs text-gray-500">{u.headline}</p>}
                       </div>
                       <span

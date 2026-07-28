@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Bookmark, FileText, FolderOpen } from 'lucide-react';
 import MainLayout from '../../components/layout/MainLayout';
 import { useJobs } from './hooks/useJobs';
 import JobFilters from './components/JobFilters';
@@ -7,9 +8,9 @@ import JobFeed from './components/JobFeed';
 import PostJobModal from './components/PostJobModal';
 
 const SIDEBAR_LINKS = [
-  { to: '/jobs/my-applications', label: 'My Applications', icon: '📄' },
-  { to: '/jobs/saved', label: 'Saved Jobs', icon: '🔖' },
-  { to: '/jobs/my-posts', label: 'My Job Posts', icon: '🗂️' },
+  { to: '/jobs/my-applications', label: 'My Applications', icon: FileText },
+  { to: '/jobs/saved', label: 'Saved Jobs', icon: Bookmark },
+  { to: '/jobs/my-posts', label: 'My Job Posts', icon: FolderOpen },
 ];
 
 export default function JobsPage() {
@@ -60,16 +61,19 @@ export default function JobsPage() {
                 Post a Job
               </button>
               <nav className="mt-4 space-y-1">
-                {SIDEBAR_LINKS.map((link) => (
+                {SIDEBAR_LINKS.map((link) => {
+                  const Icon = link.icon;
+                  return (
                   <Link
                     key={link.to}
                     to={link.to}
                     className="flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100"
                   >
-                    <span>{link.icon}</span>
+                    <Icon size={22} className="shrink-0 text-gray-600" />
                     {link.label}
                   </Link>
-                ))}
+                  );
+                })}
               </nav>
             </div>
           </aside>

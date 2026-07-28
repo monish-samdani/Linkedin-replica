@@ -1,4 +1,5 @@
 import MainLayout from '../components/layout/MainLayout';
+import { Sparkles } from 'lucide-react';
 import InProgressCard from '../components/shared/InProgressCard';
 import ProfileCard from '../features/profile/components/ProfileCard';
 import CreatePostBox from '../features/feed/components/CreatePostBox';
@@ -27,7 +28,11 @@ export default function FeedPage() {
           />
         </section>
         <aside className="hidden lg:block">
-          <InProgressCard title="Recommendations" subtitle="Suggested connections and content" />
+          <InProgressCard
+            icon={Sparkles}
+            label="Coming soon"
+            description="Personalized post recommendations are on the way."
+          />
         </aside>
       </div>
     </MainLayout>

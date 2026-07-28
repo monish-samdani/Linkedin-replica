@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import api from '../../api/axiosInstance';
 import { ENDPOINTS } from '../../api/endpoints';
 import * as connectionsApi from '../../api/connections';
+import { BarChart3, Users } from 'lucide-react';
 import MainLayout from '../../components/layout/MainLayout';
 import InProgressCard from '../../components/shared/InProgressCard';
 import { useAuth } from '../../context/AuthContext';
@@ -338,8 +339,16 @@ export default function ProfilePage() {
         </div>
 
         <aside className="hidden space-y-4 lg:block">
-          <InProgressCard title="Profile analytics coming soon" subtitle="See who's viewed your profile" />
-          <InProgressCard title="People also viewed" subtitle="Discover similar professionals" />
+          <InProgressCard
+            icon={BarChart3}
+            label="Coming soon"
+            description="Profile view analytics will appear here soon."
+          />
+          <InProgressCard
+            icon={Users}
+            label="Coming soon"
+            description="See who else viewed this profile — coming soon."
+          />
         </aside>
       </div>
 

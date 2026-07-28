@@ -47,13 +47,7 @@ export const logoutController = asyncHandler(async (req, res) => {
 });
 
 export const forgotPasswordController = asyncHandler(async (req, res) => {
-  // TEMPORARY DEBUG LOGGING — remove once the forgot-password flow is confirmed working.
-  try {
-    await requestPasswordReset(req.body.email);
-  } catch (err) {
-    console.error('[forgot-password] failed:', err);
-    throw err;
-  }
+  await requestPasswordReset(req.body.email);
   return sendSuccess(res, {
     message: "If an account with that email exists, you'll receive a reset link shortly.",
   });

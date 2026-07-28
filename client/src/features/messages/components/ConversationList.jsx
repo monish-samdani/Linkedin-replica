@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { formatRelativeTime, resolvePresence } from '../utils';
+import UserHandle from '../../../components/shared/UserHandle';
 
 function getInitials(name) {
   return (
@@ -55,6 +56,7 @@ function ConversationRow({ conversation, isActive, onSelect, onlineUserIds, last
           <p className={`truncate text-sm ${hasUnread ? 'font-bold text-gray-900' : 'font-semibold text-gray-800'}`}>
             {other.name || 'Unknown'}
           </p>
+          <UserHandle username={other.username} className="leading-tight" />
           <span className="shrink-0 text-xs text-gray-400">
             {formatRelativeTime(conversation.lastMessage?.createdAt || conversation.updatedAt)}
           </span>

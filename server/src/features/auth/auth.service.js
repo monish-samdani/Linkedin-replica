@@ -6,6 +6,7 @@ import Notification from '../notifications/notifications.model.js';
 import AppError from '../../utils/AppError.js';
 import { uploadToCloudinary } from '../../config/cloudinary.js';
 import { sendEmail } from '../../config/mailer.js';
+import { slugifyName, findUniqueUsername } from '../../utils/username.js';
 
 const hashResetToken = (rawToken) => crypto.createHash('sha256').update(rawToken).digest('hex');
 
@@ -19,10 +20,18 @@ export const registerUser = async ({ name, email, password }) => {
   const existing = await User.findOne({ email });
   if (existing) throw new AppError('Email already registered', 409);
 
-  const user = await User.create({ name, email, password });
-  const { accessToken } = generateTokens(user._id);
+  const username = await findUniqueUsername(slugifyName(name), User);
 
-  return { user: user.toPublicJSON(), accessToken };
+  try {
+    const user = await User.create({ name, email, password, username });
+    const { accessToken } = generateTokens(user._id);
+    return { user: user.toPublicJSON(), accessToken };
+  } catch (err) {
+    if (err.code === 11000 && err.keyPattern?.username) {
+      throw new AppError('Username already taken, please try a different name', 409);
+    }
+    throw err;
+  }
 };
 
 export const loginUser = async ({ email, password }) => {

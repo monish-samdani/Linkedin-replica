@@ -8,7 +8,7 @@ export const getUserById = async (userId) => {
 
 export const getAllUsers = async (currentUserId) => {
   const filter = currentUserId ? { _id: { $ne: currentUserId } } : {};
-  return User.find(filter).select('name profilePhoto headline').limit(50).lean();
+  return User.find(filter).select('name username profilePhoto headline').limit(50).lean();
 };
 
 export const searchUsers = async (query, currentUserId) => {
@@ -23,7 +23,7 @@ export const searchUsers = async (query, currentUserId) => {
   if (currentUserId) filter._id = { $ne: currentUserId };
 
   const users = await User.find(filter)
-    .select('name email headline profilePhoto')
+    .select('name username email headline profilePhoto')
     .limit(10)
     .lean();
 

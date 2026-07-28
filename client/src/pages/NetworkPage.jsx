@@ -4,10 +4,13 @@ import toast from 'react-hot-toast';
 import api from '../api/axiosInstance';
 import { ENDPOINTS } from '../api/endpoints';
 import * as connectionsApi from '../api/connections';
+import { Inbox, UserPlus, Users } from 'lucide-react';
 import MainLayout from '../components/layout/MainLayout';
+import EmptyState from '../components/shared/EmptyState';
 import { useAuth } from '../context/AuthContext';
 import { useConnections } from '../features/connections/hooks/useConnections';
 import ConnectButton from '../features/connections/components/ConnectButton';
+import UserHandle from '../components/shared/UserHandle';
 
 function getInitials(name) {
   return name
@@ -110,7 +113,11 @@ export default function NetworkPage() {
             {loading ? (
               <p className="px-4 py-6 text-sm text-gray-500">Loading invitations…</p>
             ) : pendingRequests.length === 0 ? (
-              <p className="px-4 py-6 text-sm text-gray-500">No pending invitations.</p>
+              <EmptyState
+                icon={Inbox}
+                title="No pending invitations"
+                subtitle="Connection requests you receive will show up here"
+              />
             ) : (
               <ul className="divide-y divide-gray-100">
                 {pendingRequests.map((req) => (
@@ -125,6 +132,7 @@ export default function NetworkPage() {
                       >
                         {req.sender?.name}
                       </Link>
+                      <UserHandle username={req.sender?.username} />
                       {req.sender?.headline && (
                         <p className="truncate text-xs text-gray-500">{req.sender.headline}</p>
                       )}
@@ -152,7 +160,11 @@ export default function NetworkPage() {
             {usersLoading || loading ? (
               <p className="px-4 py-6 text-sm text-gray-500">Loading suggestions…</p>
             ) : suggestions.length === 0 ? (
-              <p className="px-4 py-6 text-sm text-gray-500">No suggestions right now.</p>
+              <EmptyState
+                icon={UserPlus}
+                title="No suggestions right now"
+                subtitle="Check back soon as more people join"
+              />
             ) : (
               <div className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2">
                 {suggestions.map((u) => (
@@ -169,6 +181,7 @@ export default function NetworkPage() {
                     >
                       {u.name}
                     </Link>
+                    <UserHandle username={u.username} />
                     {u.headline && (
                       <p className="mt-1 line-clamp-2 text-xs text-gray-500">{u.headline}</p>
                     )}
@@ -194,7 +207,11 @@ export default function NetworkPage() {
             {loading ? (
               <p className="px-4 py-6 text-sm text-gray-500">Loading connections…</p>
             ) : acceptedUsers.length === 0 ? (
-              <p className="px-4 py-6 text-sm text-gray-500">You have no connections yet.</p>
+              <EmptyState
+                icon={Users}
+                title="You have no connections yet"
+                subtitle="Start building your network by connecting with people you know"
+              />
             ) : (
               <ul className="divide-y divide-gray-100">
                 {acceptedUsers.map(({ connectionId, user }) => (
@@ -209,6 +226,7 @@ export default function NetworkPage() {
                       >
                         {user?.name}
                       </Link>
+                      <UserHandle username={user?.username} />
                       {user?.headline && (
                         <p className="truncate text-xs text-gray-500">{user.headline}</p>
                       )}
